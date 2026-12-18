@@ -164,11 +164,11 @@ function render(){
  day.querySelectorAll('.row[data-s]').forEach(r=>r.onclick=()=>{const st=D.students.find(x=>x.id===r.dataset.s);set(st,s,!isOn(st,s));render()});
  if(nx)document.getElementById('goNx').onclick=()=>{A.cur=nx;A.view=nx.slice(0,7);render()};
  const ad=document.getElementById('addOne');if(ad)ad.onclick=addOne;
- document.getElementById('sum').innerHTML=sumHtml(A.view);
+ document.getElementById('sum').innerHTML=sumHtml(A.view);wireSum(document.getElementById('sum'));
 }
 function sumHtml(ym){const m=+ym.slice(5);let t=0,h='<p class="h">'+m+'월 합계</p>';
  const list=D.students.filter(st=>monthEaten(st,ym).length||active(st,ym+'-31'));
- for(const st of list){const n=monthEaten(st,ym).length;t+=n;h+='<div class="sumr"><span>'+esc(st.name)+'</span><span>'+n+'회 · '+won(n*D.price)+'</span></div>'}
+ for(const st of list){const n=monthEaten(st,ym).length;t+=n;h+='<div class="sumr" data-s="'+st.id+'" style="cursor:pointer"><span style="text-decoration:underline;text-underline-offset:3px">'+esc(st.name)+'</span><span>'+n+'회 · '+won(n*D.price)+'</span></div>'}
  if(!list.length)h+='<div class="empty">학생이 없어요.</div>';
  return h+'<div class="sumt"><span>전체</span><span>'+t+'개 · '+won(t*D.price)+'</span></div>'}
 document.getElementById('pm').onclick=()=>{const d=pd(A.view+'-01');d.setMonth(d.getMonth()-1);A.view=ds(d).slice(0,7);render()};
@@ -198,11 +198,12 @@ function sched(){const list=D.students.filter(st=>!st.end||st.end>=TODAY);
   close();render();toast('시간표를 저장했어요.')}})}
 
 function stud(){const ended=st=>st.end&&st.end<TODAY;
- const rows=D.students.map(st=>'<div class="srow" data-s="'+st.id+'"><div class="top2"><b>'+esc(st.name)+(ended(st)?' <span class="tag x">이용 종료</span>':'')+'</b></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button data-k="ren">이름 고치기</button>'+(ended(st)||st.end?'<button data-k="back">이용 다시 시작</button>':'<button data-k="end">이용 종료</button>')+'<button data-k="del" class="dang">삭제</button></div></div>').join('');
+ const rows=D.students.map(st=>'<div class="srow" data-s="'+st.id+'"><div class="top2"><b>'+esc(st.name)+(ended(st)?' <span class="tag x">이용 종료</span>':'')+'</b></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button data-k="rec" class="lite">도시락 기록</button><button data-k="ren">이름 고치기</button>'+(ended(st)||st.end?'<button data-k="back">이용 다시 시작</button>':'<button data-k="end">이용 종료</button>')+'<button data-k="del" class="dang">삭제</button></div></div>').join('');
  modal('<h3>학생 관리</h3>'+rows+'<div class="srow" style="background:#fffaf2"><b style="display:block;margin-bottom:6px">새 학생 추가</b><input id="nn" placeholder="학생 이름"><label class="lbl">먹는 요일</label>'+daysPick([1,2,3,4,5])+'</div><div class="mf"><button id="c">닫기</button><button class="p" id="add">학생 추가하기</button></div>',
  o=>{wireDays(o);o.querySelector('#c').onclick=close;
   o.querySelector('#add').onclick=()=>{const n=o.querySelector('#nn').value.trim();if(!n)return toast('학생 이름을 넣어 주세요.');const box=o.querySelector('#nn').parentElement;const ns={id:nid(),name:n,sched:[{from:TODAY,days:readDays(box)}],end:null};D.students.push(ns);srt();S.saveStudent(ns).catch(fail);render();stud();toast(n+' 학생을 추가했어요.')};
   o.querySelectorAll('.srow[data-s] button').forEach(b=>b.onclick=()=>{const st=D.students.find(x=>x.id===b.closest('.srow').dataset.s);const k=b.dataset.k;
+   if(k==='rec')return svw(st.id,A.view,true);
    if(k==='ren'){modal('<h3>이름 고치기</h3><input id="rn" value="'+esc(st.name)+'"><div class="mf"><button id="c">취소하기</button><button class="p" id="ok">저장하기</button></div>',p=>{p.querySelector('#c').onclick=stud;p.querySelector('#ok').onclick=()=>{const v=p.querySelector('#rn').value.trim();if(!v)return toast('이름을 넣어 주세요.');st.name=v;srt();S.saveStudent(st).catch(fail);render();stud();toast('이름을 고쳤어요.')}})}
    if(k==='end'){modal('<h3>'+esc(st.name)+' 이용 종료</h3><p style="margin:0 0 8px;color:var(--sub);font-size:14px">이 날짜까지만 도시락이 나오고, 그다음부터는 화면에 안 나와요. 지난 기록과 청구 금액은 남아요.</p><label class="lbl">마지막 날</label><input type="date" id="ed" value="'+TODAY+'"><div class="mf"><button id="c">취소하기</button><button class="p" id="ok">이용 종료하기</button></div>',p=>{p.querySelector('#c').onclick=stud;p.querySelector('#ok').onclick=()=>{st.end=p.querySelector('#ed').value||TODAY;S.saveStudent(st).catch(fail);render();stud();toast('이용 종료했어요.')}})}
    if(k==='back'){st.end=null;S.saveStudent(st).catch(fail);render();stud();toast('다시 이용하게 했어요.')}
@@ -220,7 +221,18 @@ function settings(){modal('<h3>설정</h3><label class="lbl">방학 기간</labe
  o.querySelector('#c').onclick=close;o.querySelector('#sv').onclick=()=>{const p=Math.round(+o.querySelector('#pr').value);if(!(p>0))return toast('가격을 숫자로 넣어 주세요.');if(V.some(v=>!v.s||!v.e))return toast('방학 시작일과 끝나는 날을 모두 넣어 주세요.');if(V.some(v=>v.s>v.e))return toast('끝나는 날이 시작일보다 빨라요.');if(H.some(h=>!h.d))return toast('쉬는 날 날짜를 넣어 주세요.');D.vac=V.sort((a,b)=>a.s<b.s?-1:1);D.hol=H;applyHol();D.price=p;D.notice=o.querySelector('#nt').value;D.greet=o.querySelector('#gr').value;D.sat=o.querySelector('#sat').checked;S.saveSettings({hol:D.hol,vac:D.vac,sat:D.sat,price:D.price,notice:D.notice,greet:D.greet}).catch(fail);close();render();toast('설정을 저장했어요.')}})}
 
 function menu(){modal('<h3>메뉴</h3><button class="mitem" data-a="sched">요일 시간표</button><button class="mitem" data-a="stud">학생 관리</button><button class="mitem" data-a="xlsx">엑셀 내려받기</button><button class="mitem" data-a="set">설정</button><button class="mitem" data-a="out">로그아웃</button><div class="mf"><button id="c">닫기</button></div>',o=>{o.querySelector('#c').onclick=close;o.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{close();act(b.dataset.a)})})}
-function msum(){modal(sumHtml(A.view)+'<div class="mf"><button id="c">닫기</button></div>',o=>o.querySelector('#c').onclick=close)}
+function svw(id,ym,back){const st=D.students.find(x=>x.id===id);if(!st)return close();const[y,m]=ym.split('-').map(Number);const days=monthDays(ym);
+ let g='<div class="cal" style="grid-template-columns:repeat('+WDS().length+',minmax(0,1fr))">'+WDS().map(i=>'<div class="wd">'+W[i]+'</div>').join('');
+ if(days.length)for(let i=1;i<dow(days[0]);i++)g+='<button class="em"></button>';
+ for(const s of days){const hol=HOLIDAYS[s];const on=!hol&&isOn(st,s);const o=D.orders[s];const cx=!hol&&o&&st.id in o&&!o[st.id];
+  g+='<button data-d="'+s+'" class="'+(hol?'hol':(on?'sel':''))+(!hol&&!on&&!inVac(s)&&!cx?' nv':'')+'">'+s.slice(8)+'<small>'+(hol?esc(hol):on?'주문':cx?'취소':'')+'</small></button>'}
+ g+='</div>';const n=monthEaten(st,ym).length;
+ modal('<h3>'+esc(st.name)+' 도시락 기록</h3><div class="nav"><button id="sp">‹</button><div>'+y+'년 '+m+'월</div><button id="sn">›</button></div>'+g+'<p style="margin:10px 0 0;font-size:13px;color:var(--sub)">날짜를 누르면 주문 ↔ 취소가 바뀌어요. 빈 날을 누르면 주문이 추가돼요.</p><div class="sumt"><span>'+m+'월</span><span>'+n+'회 · '+won(n*D.price)+'</span></div><div class="mf">'+(back?'<button id="bk">학생 관리로</button>':'')+'<button id="c">닫기</button></div>',
+ o=>{o.querySelector('#c').onclick=close;const bk=o.querySelector('#bk');if(bk)bk.onclick=stud;
+  const mv=k=>{const d=pd(ym+'-01');d.setMonth(d.getMonth()+k);svw(id,ds(d).slice(0,7),back)};o.querySelector('#sp').onclick=()=>mv(-1);o.querySelector('#sn').onclick=()=>mv(1);
+  o.querySelectorAll('.cal button[data-d]').forEach(b=>b.onclick=()=>{const s=b.dataset.d;if(HOLIDAYS[s])return toast('쉬는 날이에요.');set(st,s,!isOn(st,s));render();svw(id,ym,back)})})}
+function wireSum(el){el.querySelectorAll('.sumr[data-s]').forEach(r=>r.onclick=()=>svw(r.dataset.s,A.view))}
+function msum(){modal(sumHtml(A.view)+'<p style="margin:8px 0 0;font-size:13px;color:var(--sub)">학생 이름을 누르면 그 학생 기록을 고칠 수 있어요.</p><div class="mf"><button id="c">닫기</button></div>',o=>{o.querySelector('#c').onclick=close;wireSum(o)})}
 
 // 외부 프로그램 없이 .xlsx 파일을 만듭니다 (압축하지 않은 zip).
 const te = new TextEncoder();
