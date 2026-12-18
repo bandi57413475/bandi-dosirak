@@ -117,6 +117,7 @@ const nid=()=>S.newId();const fail=e=>toast(e&&e.message||'문제가 생겼어�
 const DEF={hol:[],vac:[],sat:false,price:5000,greet:'감사합니다. 반디센터 드림',notice:''};
 const D={...structuredClone(DEF),students:[],orders:{}};
 const A={cur:TODAY,view:TODAY.slice(0,7),ready:0};
+const srt=()=>D.students.sort((a,b)=>a.name.localeCompare(b.name,'ko'));
 function nextOrder(){let d=pd(TODAY);for(let i=0;i<400;i++){d.setDate(d.getDate()+1);const x=ds(d);if(isWork(x)&&inVac(x))return x}return null}
 function nextWork(s,step){let d=pd(s);for(let i=0;i<40;i++){d.setDate(d.getDate()+step);const x=ds(d);if(isWork(x))return x}return s}
 const inVac=s=>D.vac.some(v=>v.s<=s&&s<=v.e);
@@ -178,7 +179,7 @@ function ask(text,yes,run,dang){modal('<h3>확인</h3><p style="margin:0;line-he
 function addOne(){const s=A.cur,shown=dayStudents(s).map(x=>x.id);const rest=D.students.filter(st=>active(st,s)&&!shown.includes(st.id));
  modal('<h3>'+lbl(s)+' 학생 추가</h3>'+(rest.length?rest.map(st=>'<button class="mitem" data-s="'+st.id+'">'+esc(st.name)+'</button>').join(''):'<p class="empty" style="padding:10px 0">명단에서 더 추가할 학생이 없어요.</p>')+'<div class="srow" style="background:#fffaf2;margin-top:6px"><b style="display:block;margin-bottom:6px">새 학생 넣기</b><div style="display:flex;gap:6px"><input id="nn2" placeholder="학생 이름"><button class="p" id="addN" style="flex:none">넣기</button></div><p style="margin:6px 0 0;font-size:13px;color:var(--sub)">이날 주문으로 바로 들어가요. 먹는 요일은 나중에 요일 시간표에서 정하면 돼요.</p></div><div class="mf"><button id="c">닫기</button></div>',
  o=>{o.querySelector('#c').onclick=close;o.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{set(D.students.find(x=>x.id===b.dataset.s),s,true);close();render();toast('주문에 추가했어요.')});
-  o.querySelector('#addN').onclick=()=>{const n=o.querySelector('#nn2').value.trim();if(!n)return toast('학생 이름을 넣어 주세요.');const st={id:nid(),name:n,sched:[{from:s,days:[]}],end:null};D.students.push(st);S.saveStudent(st).then(()=>set(st,s,true)).catch(fail);close();render();toast(n+' 학생을 넣고 주문했어요.')}})}
+  o.querySelector('#addN').onclick=()=>{const n=o.querySelector('#nn2').value.trim();if(!n)return toast('학생 이름을 넣어 주세요.');const st={id:nid(),name:n,sched:[{from:s,days:[]}],end:null};D.students.push(st);srt();S.saveStudent(st).then(()=>set(st,s,true)).catch(fail);close();render();toast(n+' 학생을 넣고 주문했어요.')}})}
 
 function daysPick(sel){return '<div class="days">'+WDS().map(i=>'<button type="button" data-w="'+i+'" class="'+(sel.includes(i)?'on':'')+'">'+W[i]+'</button>').join('')+'</div>'}
 function wireDays(el){el.querySelectorAll('.days button').forEach(b=>b.onclick=()=>b.classList.toggle('on'))}
@@ -197,9 +198,9 @@ function stud(){const ended=st=>st.end&&st.end<TODAY;
  const rows=D.students.map(st=>'<div class="srow" data-s="'+st.id+'"><div class="top2"><b>'+esc(st.name)+(ended(st)?' <span class="tag x">이용 종료</span>':'')+'</b></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button data-k="ren">이름 고치기</button>'+(ended(st)||st.end?'<button data-k="back">이용 다시 시작</button>':'<button data-k="end">이용 종료</button>')+'<button data-k="del" class="dang">삭제</button></div></div>').join('');
  modal('<h3>학생 관리</h3>'+rows+'<div class="srow" style="background:#fffaf2"><b style="display:block;margin-bottom:6px">새 학생 추가</b><input id="nn" placeholder="학생 이름"><label class="lbl">먹는 요일</label>'+daysPick([1,2,3,4,5])+'</div><div class="mf"><button id="c">닫기</button><button class="p" id="add">학생 추가하기</button></div>',
  o=>{wireDays(o);o.querySelector('#c').onclick=close;
-  o.querySelector('#add').onclick=()=>{const n=o.querySelector('#nn').value.trim();if(!n)return toast('학생 이름을 넣어 주세요.');const box=o.querySelector('#nn').parentElement;const ns={id:nid(),name:n,sched:[{from:TODAY,days:readDays(box)}],end:null};D.students.push(ns);S.saveStudent(ns).catch(fail);render();stud();toast(n+' 학생을 추가했어요.')};
+  o.querySelector('#add').onclick=()=>{const n=o.querySelector('#nn').value.trim();if(!n)return toast('학생 이름을 넣어 주세요.');const box=o.querySelector('#nn').parentElement;const ns={id:nid(),name:n,sched:[{from:TODAY,days:readDays(box)}],end:null};D.students.push(ns);srt();S.saveStudent(ns).catch(fail);render();stud();toast(n+' 학생을 추가했어요.')};
   o.querySelectorAll('.srow[data-s] button').forEach(b=>b.onclick=()=>{const st=D.students.find(x=>x.id===b.closest('.srow').dataset.s);const k=b.dataset.k;
-   if(k==='ren'){modal('<h3>이름 고치기</h3><input id="rn" value="'+esc(st.name)+'"><div class="mf"><button id="c">취소하기</button><button class="p" id="ok">저장하기</button></div>',p=>{p.querySelector('#c').onclick=stud;p.querySelector('#ok').onclick=()=>{const v=p.querySelector('#rn').value.trim();if(!v)return toast('이름을 넣어 주세요.');st.name=v;S.saveStudent(st).catch(fail);render();stud();toast('이름을 고쳤어요.')}})}
+   if(k==='ren'){modal('<h3>이름 고치기</h3><input id="rn" value="'+esc(st.name)+'"><div class="mf"><button id="c">취소하기</button><button class="p" id="ok">저장하기</button></div>',p=>{p.querySelector('#c').onclick=stud;p.querySelector('#ok').onclick=()=>{const v=p.querySelector('#rn').value.trim();if(!v)return toast('이름을 넣어 주세요.');st.name=v;srt();S.saveStudent(st).catch(fail);render();stud();toast('이름을 고쳤어요.')}})}
    if(k==='end'){modal('<h3>'+esc(st.name)+' 이용 종료</h3><p style="margin:0 0 8px;color:var(--sub);font-size:14px">이 날짜까지만 도시락이 나오고, 그다음부터는 화면에 안 나와요. 지난 기록과 청구 금액은 남아요.</p><label class="lbl">마지막 날</label><input type="date" id="ed" value="'+TODAY+'"><div class="mf"><button id="c">취소하기</button><button class="p" id="ok">이용 종료하기</button></div>',p=>{p.querySelector('#c').onclick=stud;p.querySelector('#ok').onclick=()=>{st.end=p.querySelector('#ed').value||TODAY;S.saveStudent(st).catch(fail);render();stud();toast('이용 종료했어요.')}})}
    if(k==='back'){st.end=null;S.saveStudent(st).catch(fail);render();stud();toast('다시 이용하게 했어요.')}
    if(k==='del')ask('<b>'+esc(st.name)+'</b> 학생을 정말 삭제할까요?<br>지난 도시락 기록과 청구 금액도 모두 없어져요. 그만둔 학생이면 \'이용 종료\'를 쓰세요.','삭제하기',()=>{S.deleteStudent(st.id,D.orders).catch(fail);D.students=D.students.filter(x=>x!==st);for(const k in D.orders)delete D.orders[k][st.id];close();render();toast('삭제했어요.')},true)})})}
@@ -269,7 +270,7 @@ document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>act(b.dataset.a))
 const $=i=>document.getElementById(i);let got={};
 function onData(k,v){
  if(k==='settings'){Object.assign(D,structuredClone(DEF),v||{});applyHol()}
- else D[k]=v;
+ else D[k]=v;if(k==='students')srt();
  got[k]=1;if(!(got.settings&&got.students&&got.orders))return;
  if(!A.ready){A.ready=1;A.cur=isWork(TODAY)&&inVac(TODAY)?TODAY:nextWork(TODAY,1);A.view=A.cur.slice(0,7)}
  render()}
