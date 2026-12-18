@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>반디도시락</title>
+<meta name="theme-color" content="#ef9f27"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="반디도시락">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--or:#ef9f27;--or2:#fde9c8;--or3:#fff7ea;--brn:#633806;--brn2:#854f0b;--ink:#1e293b;--sub:#64748b;--line:#e2e8f0;--bg:#f1f5f9;--red:#c62828}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.5 "Noto Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:12px;font-weight:600;min-height:40px;padding:0 12px;color:#334155}
+button.p{background:var(--or);border-color:var(--or);color:#3b2104}button.lite{background:var(--or3);border-color:#f6cf8f;color:var(--brn)}button.dang{color:var(--red);border-color:#f5c2c2;background:#fff5f5}
+input,select{background:#fff;border:1px solid #cbd5e1;border-radius:10px;min-height:42px;width:100%;padding:0 10px}
+.pv{background:#fff3cd;color:#7a5200;text-align:center;font-size:13px;padding:6px 10px;font-weight:600}
+.top{display:flex;align-items:center;gap:10px;background:#fff;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.top img{width:42px;height:42px;border-radius:12px;border:1px solid var(--line)}
+.ttl{font-size:18px;font-weight:700}.sync{font-size:13px;color:var(--sub)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#58b585;margin-right:5px}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}.menuBtn{display:none;margin-left:auto;font-size:15px}
+main{max-width:1500px;margin:auto;padding:16px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+.h{font-size:14px;color:var(--sub);font-weight:600;margin:0 0 8px}
+.nav{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;gap:6px;margin-bottom:8px}.nav button{padding:0;font-size:18px}.nav div{text-align:center;font-weight:700;font-size:16px}
+.cal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.cal .wd{text-align:center;font-size:13px;color:var(--sub);font-weight:600}
+.cal button{min-height:58px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:16px;border-radius:10px}
+.cal button small{font-size:12px;color:var(--brn2);font-weight:600;min-height:16px}
+.cal button.sel{background:var(--or);border-color:var(--or);color:#3b2104}.cal button.sel small{color:#3b2104}
+.cal button.today{border:2px solid var(--or)}
+.cal button.nv,.wk>button.nv{opacity:.4}.cal button.hol{color:var(--red);background:#fff5f5;border-color:#fde0e0;cursor:default}.cal button.hol small{color:var(--red);font-size:11px}
+.cal .em{visibility:hidden}
+.nx{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;background:#fff;border:2px solid var(--or);border-radius:14px;padding:10px 14px;margin-bottom:10px;min-height:0;text-align:left}.nx .a{font-size:14px;color:var(--brn2)}.nx .b{font-size:17px;font-weight:700;color:var(--brn)}.nx .c{font-size:26px;font-weight:700;color:var(--brn)}
+.hero{background:var(--or2);border-radius:14px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.hero .d{font-size:14px;color:var(--brn2)}.hero .t{font-size:18px;font-weight:700;color:var(--brn)}.hero .n{font-size:34px;font-weight:700;color:var(--brn)}
+.row{display:flex;align-items:center;gap:12px;padding:12px 8px;border-bottom:1px solid #edf1f6;cursor:pointer;font-size:17px;user-select:none}
+.ck{width:28px;height:28px;border-radius:8px;border:2px solid #ba7517;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;flex:none;font-weight:700}
+.row.on .ck{background:var(--or);border-color:var(--or)}
+.row .nm{flex:1;font-weight:600}.row.off .nm{color:#94a3b8;text-decoration:line-through}
+.tag{font-size:13px;padding:2px 10px;border-radius:999px;font-weight:600}.tag.o{background:var(--or3);color:var(--brn)}.tag.x{background:#f1f5f9;color:#64748b}
+.addrow{color:var(--sub);font-size:15px}
+.empty{text-align:center;color:var(--sub);padding:26px 0}.holmsg{text-align:center;color:var(--red);padding:26px 0;font-weight:600}
+.sumr{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid #edf1f6;font-size:15px}.sumr span:last-child{color:var(--sub)}
+.sumt{display:flex;justify-content:space-between;padding:10px 2px 0;font-weight:700;font-size:16px}
+.wk{display:none}.mbot{display:none}
+.ov{position:fixed;inset:0;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;z-index:30;padding:14px}
+.md{background:#fff;border-radius:18px;padding:18px;width:min(560px,100%);max-height:88vh;overflow:auto}
+.md h3{margin:0 0 12px;font-size:18px}.mf{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+.lbl{font-size:14px;color:var(--sub);font-weight:600;margin:10px 0 4px;display:block}
+.days{display:flex;gap:5px}.days button{min-width:44px;padding:0}.days button.on{background:var(--or);border-color:var(--or);color:#3b2104}
+.srow{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}.srow .top2{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}.srow b{font-size:16px;flex:1}
+.mitem{display:block;width:100%;text-align:left;margin-bottom:8px;min-height:50px;font-size:16px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;z-index:40;font-size:15px}
+.bill{width:340px;max-width:100%;margin:0 auto 14px;background:#fff;border-radius:18px;border:1px solid var(--line);overflow:hidden}
+.bill .bh{background:var(--or2);padding:16px 18px;display:flex;align-items:center;gap:12px}.bill .bh img{width:44px;height:44px;border-radius:12px;background:#fff}
+.bill .bh p{margin:0}.bill .s1{font-size:13px;color:var(--brn2)}.bill .s2{font-size:18px;font-weight:700;color:var(--brn)}
+.bill .bb{padding:16px 18px}.bill .k{font-size:13px;color:var(--sub);margin:0 0 4px}.bill .who{font-size:21px;font-weight:700;margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}.chips span{font-variant-numeric:tabular-nums;background:var(--or3);color:var(--brn);font-size:14px;padding:3px 10px;border-radius:999px}
+.bl{border-top:1px dashed #cbd5e1;padding-top:12px}.bl div{display:flex;justify-content:space-between;margin-bottom:5px}.bl div span:first-child{color:var(--sub)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;background:#f8fafc;border-radius:12px;padding:12px 14px;margin-top:8px}.tot b{font-size:24px}
+.note{font-size:14px;color:#334155;background:#f8fafc;border-radius:10px;padding:10px 12px;margin-top:12px;white-space:pre-wrap}
+.bye{text-align:center;font-size:13px;color:var(--sub);margin:14px 0 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.tabs button.on{background:var(--or);border-color:var(--or);color:#3b2104}
+@media(max-width:899px){
+ body{font-size:16px}.btns{display:none}.menuBtn{display:block}
+ main{padding:10px}.cols{display:block}.cL,.cR{display:none}
+ .wk{display:grid;grid-template-columns:34px repeat(5,minmax(0,1fr)) 34px;gap:4px;margin-bottom:10px;align-items:center}
+ .wk>button{padding:0;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:17px;border-radius:12px}
+ .wk>button small{font-size:12px;color:var(--sub)}.wk>button.sel{background:var(--or);border-color:var(--or);color:#3b2104}.wk>button.sel small{color:#3b2104}
+ .wk>button.hol{color:var(--red)}.wk .ar{background:none;border:0;font-size:22px;color:var(--sub)}
+ .row{font-size:20px;padding:14px 8px}.ck{width:30px;height:30px}
+ .mbot{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.mbot button{min-height:52px;font-size:16px}
+ .hero .n{font-size:38px}
+}
+</style></head><body>
+<div id="login" style="display:none;min-height:100vh;align-items:center;justify-content:center;padding:20px"><div class="box" style="width:min(380px,100%);text-align:center;padding:26px 22px"><img src="icon-192.png" alt="반디 로고" style="width:84px;height:84px;border-radius:20px;border:1px solid var(--line)"><div style="font-size:22px;font-weight:700;margin:10px 0 2px">반디도시락</div><div style="color:var(--sub);font-size:14px;margin-bottom:16px">방학 도시락 주문·청구</div><form id="lf"><input id="lpw" type="password" placeholder="공용 암호" autocomplete="current-password" style="margin-bottom:8px"><button class="p" style="width:100%;min-height:48px;font-size:16px" id="lgo">들어가기</button></form><p id="lerr" style="color:var(--red);font-size:14px;min-height:20px;margin:8px 0 0"></p><button type="button" id="lsetup" style="border:0;background:none;color:var(--sub);font-size:13px;text-decoration:underline;min-height:0;margin-top:6px">처음 쓰는 거라면: 공용 암호 정하기</button></div></div>
+<div id="appv" style="display:none">
+<div class="top">
+<img src="icon-192.png" alt="반디 로고">
+ <div><div class="ttl">반디도시락</div><div class="sync"><span class="dot"></span>연동중</div></div>
+ <div class="btns">
+  <button data-a="sched">요일 시간표</button><button data-a="stud">학생 관리</button><button data-a="bill" class="lite">청구서 카드</button><button data-a="xlsx">엑셀</button><button data-a="set">설정</button><button data-a="out">로그아웃</button>
+ </div>
+ <button class="menuBtn" data-a="menu">☰ 메뉴</button>
+</div>
+<main>
+ <div class="wk" id="wk"></div>
+ <div class="cols">
+  <section class="cL box">
+   <div class="nav"><button id="pm">‹</button><div id="mt"></div><button id="nm">›</button></div>
+   <div class="cal" id="cal"></div>
+  </section>
+  <section class="cM box" id="day"></section>
+  <section class="cR box" id="sum"></section>
+ </div>
+ <div class="mbot"><button data-a="msum">이달 합계</button><button class="p" data-a="bill">청구서 카드</button></div>
+</main>
+</div>
+<div id="ov"></div>
+<script type="module">
+import * as S from "./store.js?v=1";
+const HOLIDAYS={'2026-01-01':'신정','2026-02-16':'설날 연휴','2026-02-17':'설날','2026-02-18':'설날 연휴','2026-03-01':'삼일절','2026-03-02':'대체공휴일','2026-05-01':'노동절','2026-05-05':'어린이날','2026-05-24':'부처님오신날','2026-05-25':'대체공휴일','2026-06-03':'지방선거','2026-06-06':'현충일','2026-07-17':'제헌절','2026-08-15':'광복절','2026-08-17':'대체공휴일','2026-09-24':'추석 연휴','2026-09-25':'추석','2026-09-26':'추석 연휴','2026-10-03':'개천절','2026-10-05':'대체공휴일','2026-10-09':'한글날','2026-12-25':'성탄절',
+ '2027-01-01':'신정','2027-02-06':'설날 연휴','2027-02-07':'설날','2027-02-08':'설날 연휴','2027-02-09':'대체공휴일','2027-03-01':'삼일절','2027-05-01':'노동절','2027-05-03':'대체공휴일','2027-05-05':'어린이날','2027-05-13':'부처님오신날','2027-06-06':'현충일','2027-07-17':'제헌절','2027-07-19':'대체공휴일','2027-08-15':'광복절','2027-08-16':'대체공휴일','2027-09-14':'추석 연휴','2027-09-15':'추석','2027-09-16':'추석 연휴','2027-10-03':'개천절','2027-10-04':'대체공휴일','2027-10-09':'한글날','2027-10-11':'대체공휴일','2027-12-25':'성탄절','2027-12-27':'대체공휴일',
+ '2028-01-01':'신정','2028-01-26':'설날 연휴','2028-01-27':'설날','2028-01-28':'설날 연휴','2028-03-01':'삼일절','2028-04-12':'국회의원 선거','2028-05-01':'노동절','2028-05-02':'부처님오신날','2028-05-05':'어린이날','2028-06-06':'현충일','2028-07-17':'제헌절','2028-08-15':'광복절','2028-10-02':'추석 연휴','2028-10-03':'추석·개천절','2028-10-04':'추석 연휴','2028-10-05':'대체공휴일','2028-10-09':'한글날','2028-12-25':'성탄절'};
+const BASE={...HOLIDAYS};function applyHol(){for(const k in HOLIDAYS)delete HOLIDAYS[k];Object.assign(HOLIDAYS,BASE);for(const h of D.hol)if(h.d)HOLIDAYS[h.d]=h.n||'휴무'}
+const W=['일','월','화','수','목','금','토'];
+const pad=n=>String(n).padStart(2,'0');
+const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const dow=s=>pd(s).getDay();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const won=n=>n.toLocaleString('ko-KR')+'원';
+const TODAY=ds(new Date());
+const isWork=s=>{const w=dow(s);return w>=1&&w<=(D.sat?6:5)&&!HOLIDAYS[s]};
+const WDS=()=>D.sat?[1,2,3,4,5,6]:[1,2,3,4,5];
+const nid=()=>S.newId();const fail=e=>toast(e&&e.message||'문제가 생겼어요. 다시 해 주세요.');
+const DEF={hol:[],vac:[],sat:false,price:5000,greet:'감사합니다. 반디센터 드림',notice:''};
+const D={...structuredClone(DEF),students:[],orders:{}};
+const A={cur:TODAY,view:TODAY.slice(0,7),ready:0};
+function nextOrder(){let d=pd(TODAY);for(let i=0;i<400;i++){d.setDate(d.getDate()+1);const x=ds(d);if(isWork(x)&&inVac(x))return x}return null}
+function nextWork(s,step){let d=pd(s);for(let i=0;i<40;i++){d.setDate(d.getDate()+step);const x=ds(d);if(isWork(x))return x}return s}
+const inVac=s=>D.vac.some(v=>v.s<=s&&s<=v.e);
+function schedOn(st,s){if(st.end&&s>st.end)return false;if(!inVac(s))return false;let cur=null;for(const e of st.sched)if(e.from<=s&&(!cur||e.from>=cur.from))cur=e;return !!cur&&cur.days.includes(dow(s))}
+function active(st,s){if(st.end&&s>st.end)return false;return st.sched.some(e=>e.from<=s)}
+function isOn(st,s){if(!isWork(s))return false;const o=D.orders[s];if(o&&st.id in o)return o[st.id];return schedOn(st,s)}
+function dayStudents(s){return D.students.filter(st=>{const o=D.orders[s];return (o&&st.id in o)||schedOn(st,s)})}
+function dayCount(s){return D.students.filter(st=>isOn(st,s)).length}
+function monthDays(ym){const[y,m]=ym.split('-').map(Number);const n=new Date(y,m,0).getDate();const r=[];for(let i=1;i<=n;i++){const s=ym+'-'+pad(i);if(WDS().includes(dow(s)))r.push(s)}return r}
+function monthEaten(st,ym){return monthDays(ym).filter(s=>isOn(st,s))}
+function set(st,s,v){(D.orders[s]||(D.orders[s]={}))[st.id]=v;S.setOrder(s,st.id,v).catch(fail)}
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),1800)}
+function lbl(s){const d=pd(s);return (d.getMonth()+1)+'월 '+d.getDate()+'일 ('+W[d.getDay()]+')'}
+
+function render(){
+ const ym=A.view,[y,m]=ym.split('-').map(Number);
+ document.getElementById('mt').textContent=y+'년 '+m+'월';
+ const cal=document.getElementById('cal');cal.style.gridTemplateColumns='repeat('+WDS().length+',minmax(0,1fr))';let h=WDS().map(i=>W[i]).map(x=>'<div class="wd">'+x+'</div>').join('');
+ const days=monthDays(ym);if(days.length){for(let i=1;i<dow(days[0]);i++)h+='<button class="em"></button>'}
+ for(const s of days){const hol=HOLIDAYS[s];const c=hol?'':dayCount(s);
+  h+='<button data-d="'+s+'" class="'+(hol?'hol ':'')+(!hol&&!inVac(s)?'nv ':'')+(s===A.cur?'sel ':'')+(s===TODAY?'today':'')+'">'+s.slice(8)+'<small>'+(hol?esc(hol):(c?c+'개':''))+'</small></button>'}
+ cal.innerHTML=h;
+ cal.querySelectorAll('button[data-d]').forEach(b=>b.onclick=()=>{if(HOLIDAYS[b.dataset.d])return toast('공휴일이라 쉬는 날이에요.');A.cur=b.dataset.d;render()});
+ const mon=pd(A.cur);mon.setDate(mon.getDate()-(mon.getDay()+6)%7);
+ let w='<button class="ar" id="pw">‹</button>';for(let i=0;i<WDS().length;i++){const d=new Date(mon);d.setDate(mon.getDate()+i);const s=ds(d);
+  w+='<button data-d="'+s+'" class="'+(s===A.cur?'sel ':'')+(HOLIDAYS[s]?'hol':'')+(!HOLIDAYS[s]&&!inVac(s)?' nv':'')+'"><small>'+W[d.getDay()]+'</small>'+pad(d.getDate())+'</button>'}
+ w+='<button class="ar" id="nw">›</button>';const wk=document.getElementById('wk');wk.style.gridTemplateColumns='34px repeat('+WDS().length+',minmax(0,1fr)) 34px';wk.innerHTML=w;
+ wk.querySelectorAll('button[data-d]').forEach(b=>b.onclick=()=>{A.cur=b.dataset.d;A.view=A.cur.slice(0,7);render()});
+ document.getElementById('pw').onclick=()=>{const d=pd(A.cur);d.setDate(d.getDate()-7);A.cur=ds(d);A.view=A.cur.slice(0,7);render()};
+ document.getElementById('nw').onclick=()=>{const d=pd(A.cur);d.setDate(d.getDate()+7);A.cur=ds(d);A.view=A.cur.slice(0,7);render()};
+ const s=A.cur,hol=HOLIDAYS[s];
+ const nx=nextOrder(),nd=nx&&pd(nx);
+ let dh=!nx?'':'<button class="nx" id="goNx"><div><div class="b">'+pad(nd.getMonth()+1)+'/'+pad(nd.getDate())+' ('+W[nd.getDay()]+') 주문할 도시락</div></div><div class="c">'+dayCount(nx)+'개 ›</div></button>';
+ dh+='<div class="hero"><div><div class="d">'+lbl(s)+'</div><div class="t">'+(s===TODAY?'오늘 도시락':'도시락')+'</div></div><div class="n">'+(hol?0:dayCount(s))+'개</div></div>';
+ if(hol)dh+='<div class="holmsg">'+esc(hol)+' 공휴일이라 쉬는 날이에요.</div>';
+ else{const list=dayStudents(s);
+  if(!list.length)dh+='<div class="empty">'+(inVac(s)?'이날 시간표에 있는 학생이 없어요.':'방학 기간이 아니에요.<br>필요하면 아래에서 학생을 추가할 수 있어요.')+'</div>';
+  for(const st of list){const on=isOn(st,s);dh+='<div class="row '+(on?'on':'off')+'" data-s="'+st.id+'"><div class="ck">'+(on?'✓':'')+'</div><span class="nm">'+esc(st.name)+'</span><span class="tag '+(on?'o':'x')+'">'+(on?'주문':'취소')+'</span></div>'}
+  dh+='<div class="row addrow" id="addOne"><span style="font-size:20px">＋</span><span>시간표에 없는 학생 추가</span></div>'}
+ const day=document.getElementById('day');day.innerHTML=dh;
+ day.querySelectorAll('.row[data-s]').forEach(r=>r.onclick=()=>{const st=D.students.find(x=>x.id===r.dataset.s);set(st,s,!isOn(st,s));render()});
+ if(nx)document.getElementById('goNx').onclick=()=>{A.cur=nx;A.view=nx.slice(0,7);render()};
+ const ad=document.getElementById('addOne');if(ad)ad.onclick=addOne;
+ document.getElementById('sum').innerHTML=sumHtml(A.view);
+}
+function sumHtml(ym){const m=+ym.slice(5);let t=0,h='<p class="h">'+m+'월 합계</p>';
+ const list=D.students.filter(st=>monthEaten(st,ym).length||active(st,ym+'-31'));
+ for(const st of list){const n=monthEaten(st,ym).length;t+=n;h+='<div class="sumr"><span>'+esc(st.name)+'</span><span>'+n+'회 · '+won(n*D.price)+'</span></div>'}
+ if(!list.length)h+='<div class="empty">학생이 없어요.</div>';
+ return h+'<div class="sumt"><span>전체</span><span>'+t+'개 · '+won(t*D.price)+'</span></div>'}
+document.getElementById('pm').onclick=()=>{const d=pd(A.view+'-01');d.setMonth(d.getMonth()-1);A.view=ds(d).slice(0,7);render()};
+document.getElementById('nm').onclick=()=>{const d=pd(A.view+'-01');d.setMonth(d.getMonth()+1);A.view=ds(d).slice(0,7);render()};
+
+const ov=document.getElementById('ov');
+function modal(html,wire){ov.innerHTML='<div class="ov"><div class="md">'+html+'</div></div>';const o=ov.firstChild;o.onclick=e=>{if(e.target===o)close()};wire&&wire(o)}
+function close(){ov.innerHTML=''}
+function ask(text,yes,run,dang){modal('<h3>확인</h3><p style="margin:0;line-height:1.6">'+text+'</p><div class="mf"><button id="no">취소하기</button><button id="yes" class="'+(dang?'dang':'p')+'">'+yes+'</button></div>',o=>{o.querySelector('#no').onclick=close;o.querySelector('#yes').onclick=()=>{run();}})}
+
+function addOne(){const s=A.cur,shown=dayStudents(s).map(x=>x.id);const rest=D.students.filter(st=>active(st,s)&&!shown.includes(st.id));
+ modal('<h3>'+lbl(s)+' 학생 추가</h3>'+(rest.length?rest.map(st=>'<button class="mitem" data-s="'+st.id+'">'+esc(st.name)+'</button>').join(''):'<p class="empty" style="padding:10px 0">명단에서 더 추가할 학생이 없어요.</p>')+'<div class="srow" style="background:#fffaf2;margin-top:6px"><b style="display:block;margin-bottom:6px">새 학생 넣기</b><div style="display:flex;gap:6px"><input id="nn2" placeholder="학생 이름"><button class="p" id="addN" style="flex:none">넣기</button></div><p style="margin:6px 0 0;font-size:13px;color:var(--sub)">이날 주문으로 바로 들어가요. 먹는 요일은 나중에 요일 시간표에서 정하면 돼요.</p></div><div class="mf"><button id="c">닫기</button></div>',
+ o=>{o.querySelector('#c').onclick=close;o.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{set(D.students.find(x=>x.id===b.dataset.s),s,true);close();render();toast('주문에 추가했어요.')});
+  o.querySelector('#addN').onclick=()=>{const n=o.querySelector('#nn2').value.trim();if(!n)return toast('학생 이름을 넣어 주세요.');const st={id:nid(),name:n,sched:[{from:s,days:[]}],end:null};D.students.push(st);S.saveStudent(st).then(()=>set(st,s,true)).catch(fail);close();render();toast(n+' 학생을 넣고 주문했어요.')}})}
+
+function daysPick(sel){return '<div class="days">'+WDS().map(i=>'<button type="button" data-w="'+i+'" class="'+(sel.includes(i)?'on':'')+'">'+W[i]+'</button>').join('')+'</div>'}
+function wireDays(el){el.querySelectorAll('.days button').forEach(b=>b.onclick=()=>b.classList.toggle('on'))}
+const readDays=el=>[...el.querySelectorAll('.days button.on')].map(b=>+b.dataset.w);
+function curDays(st){let c=null;for(const e of st.sched)if(e.from<=TODAY&&(!c||e.from>=c.from))c=e;if(!c)c=st.sched[st.sched.length-1];return c?c.days:[]}
+
+function sched(){const list=D.students.filter(st=>!st.end||st.end>=TODAY);
+ modal('<h3>요일 시간표</h3><p style="margin:0 0 10px;color:var(--sub);font-size:14px">도시락 먹는 요일을 눌러 켜고 꺼요. 바꾼 요일은 아래 날짜부터 적용되고, 지난 기록은 그대로 남아요.</p>'+
+ list.map(st=>'<div class="srow" data-s="'+st.id+'"><div class="top2"><b>'+esc(st.name)+'</b></div>'+daysPick(curDays(st))+'</div>').join('')+
+ '<label class="lbl">적용 시작일</label><input type="date" id="from" value="'+TODAY+'"><div class="mf"><button id="c">취소하기</button><button class="p" id="sv">저장하기</button></div>',
+ o=>{wireDays(o);o.querySelector('#c').onclick=close;o.querySelector('#sv').onclick=()=>{const from=o.querySelector('#from').value||TODAY;
+  o.querySelectorAll('.srow').forEach(r=>{const st=D.students.find(x=>x.id===r.dataset.s);const nd=readDays(r);if(nd.join()!==curDays(st).join()){st.sched=st.sched.filter(e=>e.from!==from);st.sched.push({from,days:nd});S.saveStudent(st).catch(fail)}});
+  close();render();toast('시간표를 저장했어요.')}})}
+
+function stud(){const ended=st=>st.end&&st.end<TODAY;
+ const rows=D.students.map(st=>'<div class="srow" data-s="'+st.id+'"><div class="top2"><b>'+esc(st.name)+(ended(st)?' <span class="tag x">이용 종료</span>':'')+'</b></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button data-k="ren">이름 고치기</button>'+(ended(st)||st.end?'<button data-k="back">이용 다시 시작</button>':'<button data-k="end">이용 종료</button>')+'<button data-k="del" class="dang">삭제</button></div></div>').join('');
+ modal('<h3>학생 관리</h3>'+rows+'<div class="srow" style="background:#fffaf2"><b style="display:block;margin-bottom:6px">새 학생 추가</b><input id="nn" placeholder="학생 이름"><label class="lbl">먹는 요일</label>'+daysPick([1,2,3,4,5])+'</div><div class="mf"><button id="c">닫기</button><button class="p" id="add">학생 추가하기</button></div>',
+ o=>{wireDays(o);o.querySelector('#c').onclick=close;
+  o.querySelector('#add').onclick=()=>{const n=o.querySelector('#nn').value.trim();if(!n)return toast('학생 이름을 넣어 주세요.');const box=o.querySelector('#nn').parentElement;const ns={id:nid(),name:n,sched:[{from:TODAY,days:readDays(box)}],end:null};D.students.push(ns);S.saveStudent(ns).catch(fail);render();stud();toast(n+' 학생을 추가했어요.')};
+  o.querySelectorAll('.srow[data-s] button').forEach(b=>b.onclick=()=>{const st=D.students.find(x=>x.id===b.closest('.srow').dataset.s);const k=b.dataset.k;
+   if(k==='ren'){modal('<h3>이름 고치기</h3><input id="rn" value="'+esc(st.name)+'"><div class="mf"><button id="c">취소하기</button><button class="p" id="ok">저장하기</button></div>',p=>{p.querySelector('#c').onclick=stud;p.querySelector('#ok').onclick=()=>{const v=p.querySelector('#rn').value.trim();if(!v)return toast('이름을 넣어 주세요.');st.name=v;S.saveStudent(st).catch(fail);render();stud();toast('이름을 고쳤어요.')}})}
+   if(k==='end'){modal('<h3>'+esc(st.name)+' 이용 종료</h3><p style="margin:0 0 8px;color:var(--sub);font-size:14px">이 날짜까지만 도시락이 나오고, 그다음부터는 화면에 안 나와요. 지난 기록과 청구 금액은 남아요.</p><label class="lbl">마지막 날</label><input type="date" id="ed" value="'+TODAY+'"><div class="mf"><button id="c">취소하기</button><button class="p" id="ok">이용 종료하기</button></div>',p=>{p.querySelector('#c').onclick=stud;p.querySelector('#ok').onclick=()=>{st.end=p.querySelector('#ed').value||TODAY;S.saveStudent(st).catch(fail);render();stud();toast('이용 종료했어요.')}})}
+   if(k==='back'){st.end=null;S.saveStudent(st).catch(fail);render();stud();toast('다시 이용하게 했어요.')}
+   if(k==='del')ask('<b>'+esc(st.name)+'</b> 학생을 정말 삭제할까요?<br>지난 도시락 기록과 청구 금액도 모두 없어져요. 그만둔 학생이면 \'이용 종료\'를 쓰세요.','삭제하기',()=>{S.deleteStudent(st.id,D.orders).catch(fail);D.students=D.students.filter(x=>x!==st);for(const k in D.orders)delete D.orders[k][st.id];close();render();toast('삭제했어요.')},true)})})}
+
+function billCard(st,ym){const e=monthEaten(st,ym),m=+ym.slice(5);
+ return '<div class="bill"><div class="bh"><img src="'+document.querySelector('.top img').src+'" alt=""><div><p class="s1">반디 방과후활동</p><p class="s2">'+m+'월 도시락 비용 안내</p></div></div><div class="bb"><p class="k">학생 이름</p><p class="who">'+esc(st.name)+'</p><p class="k">도시락 먹은 날</p><div class="chips">'+(e.length?e.map(s=>'<span>'+s.slice(5,7)+'/'+s.slice(8)+' ('+W[dow(s)]+')</span>').join(''):'<span>없음</span>')+'</div><div class="bl"><div><span>횟수</span><span>'+e.length+'회</span></div><div><span>1회 금액</span><span>'+won(D.price)+'</span></div><div class="tot"><span>합계</span><b>'+won(e.length*D.price)+'</b></div></div>'+(D.notice.trim()?'<div class="note">'+esc(D.notice)+'</div>':'')+'<p class="bye">'+esc(D.greet)+'</p></div></div>'}
+function bill(sel){const ym=A.view,list=D.students.filter(st=>monthEaten(st,ym).length);sel=sel||(list[0]&&list[0].id);
+ const st=list.find(x=>x.id===sel);
+ modal('<h3>'+(+ym.slice(5))+'월 청구서 카드</h3><p style="margin:0 0 10px;color:var(--sub);font-size:14px">학생을 고르면 카드가 나와요. 휴대폰으로 캡처해서 카톡으로 보내면 돼요.</p><div class="tabs">'+list.map(x=>'<button data-s="'+x.id+'" class="'+(x.id===sel?'on':'')+'">'+esc(x.name)+'</button>').join('')+'</div>'+(st?billCard(st,ym):'<p class="empty">이달 도시락 기록이 없어요.</p>')+'<div class="mf"><button id="c">닫기</button></div>',
+ o=>{o.querySelector('#c').onclick=close;o.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>bill(b.dataset.s))})}
+
+function settings(){modal('<h3>설정</h3><label class="lbl">방학 기간</label><div id="vl"></div><button type="button" id="vadd" style="width:100%;margin-bottom:4px">+ 방학 추가</button><label class="lbl">추가 쉬는 날 (임시공휴일, 센터 휴무 등)</label><div id="hl"></div><button type="button" id="hadd" style="width:100%;margin-bottom:4px">+ 쉬는 날 추가</button><label class="lbl">도시락 1개 가격 (원)</label><input id="pr" type="number" min="0" step="100" value="'+D.price+'"><label class="lbl">청구서 안내 문구 (계좌, 입금 기한 등)</label><textarea id="nt" rows="3" style="width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:8px 10px;font:inherit">'+esc(D.notice)+'</textarea><label class="lbl" style="display:flex;align-items:center;gap:8px;color:var(--ink)"><input type="checkbox" id="sat" style="width:22px;min-height:22px"'+(D.sat?' checked':'')+'> 토요일도 도시락 있음</label><label class="lbl">끝인사</label><input id="gr" value="'+esc(D.greet)+'"><button type="button" id="cpw" style="width:100%;margin-top:14px">공용 암호 바꾸기</button><div class="mf"><button id="c">취소하기</button><button class="p" id="sv">저장하기</button></div>',
+ o=>{o.querySelector('#cpw').onclick=chpw;let V=D.vac.map(v=>({...v}));const vl=o.querySelector('#vl');const vd=()=>{vl.innerHTML=V.length?V.map((v,i)=>'<div class="vr" style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;gap:6px;align-items:center;margin-bottom:6px"><input type="date" data-i="'+i+'" data-k="s" value="'+v.s+'"><span>~</span><input type="date" data-i="'+i+'" data-k="e" value="'+v.e+'"><button type="button" class="dang" data-del="'+i+'">삭제</button></div>').join(''):'<p style="margin:0 0 6px;color:var(--sub);font-size:14px">아직 넣은 방학이 없어요.</p>';vl.querySelectorAll('input').forEach(x=>x.onchange=()=>{V[x.dataset.i][x.dataset.k]=x.value});vl.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{V.splice(+b.dataset.del,1);vd()})};vd();o.querySelector('#vadd').onclick=()=>{V.push({s:'',e:''});vd()};let H=D.hol.map(h=>({...h}));const hl=o.querySelector('#hl');const hd=()=>{hl.innerHTML=H.length?H.map((h,i)=>'<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px;align-items:center;margin-bottom:6px"><input type="date" data-h="'+i+'" data-k="d" value="'+h.d+'"><input data-h="'+i+'" data-k="n" placeholder="이름 (예: 임시공휴일)" value="'+esc(h.n)+'"><button type="button" class="dang" data-hdel="'+i+'">삭제</button></div>').join(''):'<p style="margin:0 0 6px;color:var(--sub);font-size:14px">2026~2028년 공휴일은 이미 들어 있어요.</p>';hl.querySelectorAll('input').forEach(x=>x.oninput=x.onchange=()=>{H[x.dataset.h][x.dataset.k]=x.value});hl.querySelectorAll('[data-hdel]').forEach(b=>b.onclick=()=>{H.splice(+b.dataset.hdel,1);hd()})};hd();o.querySelector('#hadd').onclick=()=>{H.push({d:'',n:''});hd()};
+ o.querySelector('#c').onclick=close;o.querySelector('#sv').onclick=()=>{const p=Math.round(+o.querySelector('#pr').value);if(!(p>0))return toast('가격을 숫자로 넣어 주세요.');if(V.some(v=>!v.s||!v.e))return toast('방학 시작일과 끝나는 날을 모두 넣어 주세요.');if(V.some(v=>v.s>v.e))return toast('끝나는 날이 시작일보다 빨라요.');if(H.some(h=>!h.d))return toast('쉬는 날 날짜를 넣어 주세요.');D.vac=V.sort((a,b)=>a.s<b.s?-1:1);D.hol=H;applyHol();D.price=p;D.notice=o.querySelector('#nt').value;D.greet=o.querySelector('#gr').value;D.sat=o.querySelector('#sat').checked;S.saveSettings({hol:D.hol,vac:D.vac,sat:D.sat,price:D.price,notice:D.notice,greet:D.greet}).catch(fail);close();render();toast('설정을 저장했어요.')}})}
+
+function menu(){modal('<h3>메뉴</h3><button class="mitem" data-a="sched">요일 시간표</button><button class="mitem" data-a="stud">학생 관리</button><button class="mitem" data-a="xlsx">엑셀 내려받기</button><button class="mitem" data-a="set">설정</button><button class="mitem" data-a="out">로그아웃</button><div class="mf"><button id="c">닫기</button></div>',o=>{o.querySelector('#c').onclick=close;o.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{close();act(b.dataset.a)})})}
+function msum(){modal(sumHtml(A.view)+'<div class="mf"><button id="c">닫기</button></div>',o=>o.querySelector('#c').onclick=close)}
+
+// 외부 프로그램 없이 .xlsx 파일을 만듭니다 (압축하지 않은 zip).
+const te = new TextEncoder();
+const crcT = (() => { const t = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc = b => { let c = 0xffffffff; for (const x of b) c = crcT[(c ^ x) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+const u16 = n => [n & 255, n >> 8 & 255], u32 = n => [n & 255, n >> 8 & 255, n >> 16 & 255, n >>> 24 & 255];
+function zip(files) {
+  const parts = [], central = []; let off = 0;
+  for (const [name, text] of files) {
+    const nm = te.encode(name), data = te.encode(text), c = crc(data);
+    const common = [...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(33), ...u32(c), ...u32(data.length), ...u32(data.length), ...u16(nm.length), ...u16(0)];
+    const head = new Uint8Array([0x50, 0x4b, 3, 4, ...common, ...nm]);
+    parts.push(head, data);
+    central.push(new Uint8Array([0x50, 0x4b, 1, 2, ...u16(20), ...common, ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(off), ...nm]));
+    off += head.length + data.length;
+  }
+  const cs = central.reduce((a, b) => a + b.length, 0);
+  const end = new Uint8Array([0x50, 0x4b, 5, 6, 0, 0, 0, 0, ...u16(files.length), ...u16(files.length), ...u32(cs), ...u32(off), 0, 0]);
+  return new Blob([...parts, ...central, end], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+}
+const x = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const col = i => String.fromCharCode(65 + i);
+function buildXlsx(sheetName, rows, widths = []) {
+  const sd = rows.map((r, ri) => `<row r="${ri + 1}">${r.map((v, ci) => {
+    const ref = col(ci) + (ri + 1), s = ri <= 1 ? ' s="1"' : "";
+    return typeof v === "number" ? `<c r="${ref}"${s}><v>${v}</v></c>` : `<c r="${ref}"${s} t="inlineStr"><is><t xml:space="preserve">${x(v)}</t></is></c>`;
+  }).join("")}</row>`).join("");
+  const cols = widths.length ? `<cols>${widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join("")}</cols>` : "";
+  const H = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+  return zip([
+    ["[Content_Types].xml", H + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+    ["_rels/.rels", H + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+    ["xl/workbook.xml", H + `<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="${x(sheetName)}" sheetId="1" r:id="rId1"/></sheets></workbook>`],
+    ["xl/_rels/workbook.xml.rels", H + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+    ["xl/styles.xml", H + '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Malgun Gothic"/></font><font><b/><sz val="11"/><name val="Malgun Gothic"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="2"><xf/><xf fontId="1" applyFont="1"/></cellXfs></styleSheet>'],
+    ["xl/worksheets/sheet1.xml", H + `<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">${cols}<sheetData>${sd}</sheetData></worksheet>`],
+  ]);
+}
+
+function xlsx(){const ym=A.view,[y,m]=ym.split('-').map(Number),days=monthDays(ym).filter(s=>!HOLIDAYS[s]);
+ const list=D.students.filter(st=>monthEaten(st,ym).length);
+ const rows=[['반디 도시락 '+y+'년 '+m+'월'],['학생',...days.map(s=>s.slice(8)+'일('+W[dow(s)]+')'),'횟수','금액']];
+ let tn=0;for(const st of list){const n=monthEaten(st,ym).length;tn+=n;rows.push([st.name,...days.map(s=>isOn(st,s)?'○':''),n,n*D.price])}
+ rows.push(['합계',...days.map(s=>dayCount(s)),tn,tn*D.price]);
+ const b=buildXlsx(m+'월',rows,[10,...days.map(()=>7),7,10]);const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='반디도시락_'+y+'년'+m+'월.xlsx';a.click();toast('엑셀 파일을 내려받았어요.')}
+
+function act(a){({sched,stud,bill:()=>bill(),xlsx,set:settings,menu,msum,out:()=>ask('로그아웃할까요?','로그아웃',()=>{close();S.logout()})})[a]()}
+function chpw(){modal('<h3>공용 암호 바꾸기</h3><label class="lbl">지금 암호</label><input type="password" id="op"><label class="lbl">새 암호</label><input type="password" id="np"><p style="margin:8px 0 0;font-size:13px;color:var(--sub)">바꾸면 다른 선생님들께도 새 암호를 알려 주세요.</p><div class="mf"><button id="c">취소하기</button><button class="p" id="ok">바꾸기</button></div>',o=>{o.querySelector('#c').onclick=close;o.querySelector('#ok').onclick=()=>{const a=o.querySelector('#op').value,b=o.querySelector('#np').value;if(!a||!b)return toast('암호를 넣어 주세요.');S.changePw(a,b).then(()=>{close();toast('공용 암호를 바꿨어요.')}).catch(fail)}})}
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>act(b.dataset.a));
+const $=i=>document.getElementById(i);let got={};
+function onData(k,v){
+ if(k==='settings'){Object.assign(D,structuredClone(DEF),v||{});applyHol()}
+ else D[k]=v;
+ got[k]=1;if(!(got.settings&&got.students&&got.orders))return;
+ if(!A.ready){A.ready=1;A.cur=isWork(TODAY)&&inVac(TODAY)?TODAY:nextWork(TODAY,1);A.view=A.cur.slice(0,7)}
+ render()}
+S.onAuth(ok=>{$('login').style.display=ok?'none':'flex';$('appv').style.display=ok?'block':'none';
+ if(ok){got={};S.listen(onData,m=>toast(m))}else{S.stop();close();$('lpw').value=''}});
+$('lf').onsubmit=e=>{e.preventDefault();const p=$('lpw').value;if(!p)return $('lerr').textContent='공용 암호를 넣어 주세요.';$('lerr').textContent='';S.login(p).catch(x=>$('lerr').textContent=x.message)};
+$('lsetup').onclick=()=>{const p=$('lpw').value;if(!p)return $('lerr').textContent='먼저 칸에 쓸 공용 암호를 넣고 눌러 주세요.';S.setup(p).catch(x=>$('lerr').textContent=x.message)};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
